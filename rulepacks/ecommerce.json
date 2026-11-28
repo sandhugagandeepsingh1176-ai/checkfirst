@@ -1,0 +1,43 @@
+{
+  "id": "ecommerce",
+  "version": 1,
+  "title": "Fake shop / e-commerce scam",
+  "titleHi": "नकली दुकान / ई-कॉमर्स घोटाला",
+  "triggers": {
+    "scamTypes": ["ecommerce"],
+    "keywords": ["\\d+% off", "clearance sale", "only today", "cash on delivery not available", "order now", "free delivery"]
+  },
+  "rules": [
+    {
+      "id": "ecom-upi-individual",
+      "when": { "signal": "upiOnlyPayment" },
+      "severity": "warn",
+      "message": "The seller only accepts UPI to a personal ID and refuses cash on delivery or a marketplace checkout. If the product never arrives you have no buyer protection.",
+      "messageHi": "विक्रेता केवल किसी व्यक्ति की UPI ID पर पैसे माँग रहा है और कैश ऑन डिलीवरी या मार्केटप्लेस से भुगतान नहीं ले रहा। सामान न आने पर आपको कोई सुरक्षा नहीं मिलेगी।",
+      "source": "National Consumer Helpline (1915)",
+      "sourceUrl": "https://consumerhelpline.gov.in/"
+    },
+    {
+      "id": "ecom-price-too-low",
+      "when": { "signal": "priceTooLow" },
+      "severity": "warn",
+      "message": "The price is far below the usual market price. Fake shops use impossible discounts to rush you into paying.",
+      "messageHi": "क़ीमत बाज़ार भाव से बहुत कम है। नकली दुकानें नामुमकिन छूट देकर जल्दी भुगतान करवाती हैं।",
+      "source": "National Consumer Helpline (1915)",
+      "sourceUrl": "https://consumerhelpline.gov.in/"
+    },
+    {
+      "id": "ecom-unknown-site",
+      "when": { "field": "identifiers.urls", "op": "anyNotInList", "value": "marketplaces" },
+      "severity": "warn",
+      "message": "The shop link is not on a known marketplace. Check the site on Google Safe Browsing and search for reviews before paying.",
+      "messageHi": "दुकान का लिंक किसी जाने-माने मार्केटप्लेस का नहीं है। भुगतान से पहले Google Safe Browsing पर साइट जाँचें और समीक्षाएँ खोजें।",
+      "source": "Google Safe Browsing site status",
+      "sourceUrl": "https://transparencyreport.google.com/safe-browsing/search"
+    }
+  ],
+  "actions": [
+    { "type": "copyAndOpen", "label": "Copy link and check on Google Safe Browsing", "labelHi": "लिंक कॉपी करें और Google Safe Browsing पर जाँचें", "copyField": "identifiers.urls", "url": "https://transparencyreport.google.com/safe-browsing/search" },
+    { "type": "call", "label": "National Consumer Helpline 1915", "labelHi": "राष्ट्रीय उपभोक्ता हेल्पलाइन 1915", "number": "1915" }
+  ]
+}

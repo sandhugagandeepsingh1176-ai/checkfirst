@@ -1,0 +1,34 @@
+{
+  "id": "loan_app",
+  "version": 1,
+  "title": "Illegal loan app",
+  "titleHi": "ग़ैरक़ानूनी लोन ऐप",
+  "triggers": {
+    "scamTypes": ["loan_app"],
+    "keywords": ["instant loan", "loan approved", "no cibil", "without documents", "loan app", "processing fee"]
+  },
+  "rules": [
+    {
+      "id": "loan-not-in-dla",
+      "when": { "field": "identifiers.appNames", "op": "anyNotInList", "value": "rbiDla" },
+      "severity": "danger",
+      "message": "This loan app is not in CheckFirst's copy of RBI's directory of Digital Lending Apps deployed by regulated entities. Lending through an app that no RBI-regulated bank or NBFC has declared is a strong sign of an illegal lender.",
+      "messageHi": "यह लोन ऐप RBI की डिजिटल लेंडिंग ऐप सूची (CheckFirst की कॉपी) में नहीं है। जिस ऐप को किसी RBI-विनियमित बैंक या NBFC ने घोषित नहीं किया, उससे लोन लेना ग़ैरक़ानूनी लेंडर का बड़ा संकेत है।",
+      "source": "RBI directory of DLAs deployed by Regulated Entities (Citizen's Corner)",
+      "sourceUrl": "https://www.rbi.org.in/"
+    },
+    {
+      "id": "loan-no-lender",
+      "when": { "all": [ { "field": "scamTypeGuess", "op": "eq", "value": "loan_app" }, { "field": "signals.lenderNamed", "op": "falsy" } ] },
+      "severity": "danger",
+      "message": "No RBI-regulated bank or NBFC is named as the lender. Every legal digital loan must name the regulated lender in the loan agreement and key fact statement.",
+      "messageHi": "किसी RBI-विनियमित बैंक या NBFC का नाम लेंडर के रूप में नहीं है। हर क़ानूनी डिजिटल लोन में लोन देने वाली विनियमित संस्था का नाम होना ज़रूरी है।",
+      "source": "Reserve Bank of India (Digital Lending) Directions, 2025",
+      "sourceUrl": "https://sachet.rbi.org.in/"
+    }
+  ],
+  "actions": [
+    { "type": "copyAndOpen", "label": "Copy app name and open RBI website (DLA directory)", "labelHi": "ऐप का नाम कॉपी करें और RBI वेबसाइट (DLA सूची) खोलें", "copyField": "identifiers.appNames", "url": "https://www.rbi.org.in/" },
+    { "type": "copyAndOpen", "label": "Copy lender name and check on Sachet", "labelHi": "लेंडर का नाम कॉपी करें और Sachet पर जाँचें", "copyField": "identifiers.claimedOrganisations", "url": "https://sachet.rbi.org.in/" }
+  ]
+}

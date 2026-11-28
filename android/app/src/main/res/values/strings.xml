@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CheckFirst</string>
+    <string name="tagline">Got a message asking for money? Check first.</string>
+    <string name="hero_sub">Share a screenshot, chat or link. CheckFirst reads it on your phone and checks it against India\'s official anti-scam rules.</string>
+    <string name="ai_ready">On-device AI ready</string>
+    <string name="ai_unsupported">Rules-only mode (on-device AI not available on this phone)</string>
+    <string name="prepare">Prepare on-device AI</string>
+    <string name="add_screenshot">Add a screenshot</string>
+    <string name="preview">Selected screenshot</string>
+    <string name="paste_label">Or paste the message, link or app name</string>
+    <string name="check">Check now</string>
+    <string name="checking">Checking…</string>
+    <string name="clear">Clear</string>
+    <string name="verdict_danger">Danger: this looks like a scam</string>
+    <string name="verdict_check">Check more before you pay</string>
+    <string name="verdict_safe">No red flags found (not a guarantee)</string>
+    <string name="read_by">Read by</string>
+    <string name="on_device">on device</string>
+    <string name="in_cloud">cloud</string>
+    <string name="rules_only">rules only</string>
+    <string name="sextortion_note">Private by design: this check ran only on your phone and nothing was uploaded.</string>
+    <string name="source">Source</string>
+    <string name="cloud_title">Read with cloud?</string>
+    <string name="cloud_body">On-device AI is validated for English. CheckFirst can send this message to Google\'s Gemini model in the cloud (through Firebase) to read it. Do not use this for private photos.</string>
+    <string name="cloud_btn">Read with cloud</string>
+    <string name="busy_cloud">On-device AI is busy. Read with cloud instead?</string>
+    <string name="explain">Explain in simple words</string>
+    <string name="ids_title">What CheckFirst found</string>
+    <string name="ids_none">No phone numbers, UPI IDs, accounts or links were found.</string>
+    <string name="check_i4c">Check on I4C</string>
+    <string name="check_sebi">Check on SEBI</string>
+    <string name="copied">Copied. Paste it on the page that opens.</string>
+    <string name="act_title">Act now</string>
+    <string name="call_1930">Call 1930 (cyber fraud helpline)</string>
+    <string name="report_portal">Report on cybercrime.gov.in</string>
+    <string name="warn_family">Warn family on WhatsApp</string>
+    <string name="crowd_report">Report these IDs to CheckFirst</string>
+    <string name="warn_share">⚠️ Scam alert from CheckFirst: I received a message that looks like a %1$s scam. Never pay, share an OTP or install an app because of a message like this. Check numbers and UPI IDs on cybercrime.gov.in or call 1930.</string>
+    <string name="disclaimer">CheckFirst gives a risk level with reasons, not a guarantee. Not affiliated with I4C, SEBI, RBI or MEA.</string>
+</resources>

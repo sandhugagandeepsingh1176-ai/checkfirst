@@ -1,0 +1,9 @@
+{
+  "feeCapInr": 35400,
+  "hubCities": ["bangkok", "phnom penh", "vientiane", "yangon", "mae sot", "myawaddy", "poipet", "sihanoukville", "chiang rai"],
+  "cloudFallbackEnabled": true,
+  "minReportsToFlag": 3,
+  "cloudModel": "gemini-flash-lite-latest",
+  "marketplaces": ["amazon.in", "amazon.com", "flipkart.com", "myntra.com", "meesho.com", "ajio.com", "nykaa.com", "tatacliq.com", "jiomart.com", "bigbasket.com", "snapdeal.com", "croma.com", "reliancedigital.in", "swiggy.com", "zomato.com", "blinkit.com", "firstcry.com"],
+  "remoteAccessApps": ["AnyDesk", "TeamViewer", "TeamViewer QuickSupport", "QuickSupport", "RustDesk", "AirDroid", "AirDroid Cast", "Splashtop"]
+}

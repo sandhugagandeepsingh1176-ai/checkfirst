@@ -1,0 +1,45 @@
+# secrets & local config: never commit
+.env
+.env.*
+!.env.example
+**/google-services.json
+**/GoogleService-Info.plist
+*.keystore
+*.jks
+service-account*.json
+.firebaserc
+.runtimeconfig.json
+functions/.secret.local
+functions/.env*
+*.pem
+*.p12
+*.key
+*-key.json
+*credentials*.json
+.secret*
+
+# build output
+node_modules/
+web/dist/
+web/dev-dist/
+functions/lib/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.iml
+
+# downloaded official lists (commit only the generated JSON)
+scripts/input/*.csv
+!scripts/input/*.sample.csv
+
+# misc
+.DS_Store
+*.log
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.claude/
+.vscode/
+*.tsbuildinfo

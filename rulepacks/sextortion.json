@@ -1,0 +1,26 @@
+{
+  "id": "sextortion",
+  "version": 1,
+  "title": "Sextortion / intimate image threat",
+  "titleHi": "सेक्सटॉर्शन / निजी तस्वीरों की धमकी",
+  "onDeviceOnly": true,
+  "triggers": {
+    "scamTypes": ["sextortion"],
+    "keywords": ["\\bnude", "private video", "intimate", "morphed", "viral (?:kar|kr|karunga|kar dunga)", "leak your (?:video|photo)", "video call recording", "न्यूड", "वीडियो वायरल"]
+  },
+  "rules": [
+    {
+      "id": "sx-intimate-threat",
+      "when": { "any": [ { "signal": "intimateImageThreat" }, { "field": "scamTypeGuess", "op": "eq", "value": "sextortion" } ] },
+      "severity": "danger",
+      "message": "This looks like sextortion. You are not to blame. Do not pay: paying almost always leads to more demands. Do not delete the chat; it is evidence. Stop replying, and report it on cybercrime.gov.in or call 1930. Nothing from this check has left your phone.",
+      "messageHi": "यह सेक्सटॉर्शन लगता है। इसमें आपकी कोई ग़लती नहीं है। पैसे न दें, देने पर माँगें बढ़ती ही हैं। चैट डिलीट न करें, यह सबूत है। जवाब देना बंद करें और cybercrime.gov.in पर शिकायत करें या 1930 पर कॉल करें। यह जाँच आपके फ़ोन से बाहर नहीं गई।",
+      "source": "National Cyber Crime Reporting Portal (women/child-related crime section)",
+      "sourceUrl": "https://cybercrime.gov.in/"
+    }
+  ],
+  "actions": [
+    { "type": "open", "label": "Report on cybercrime.gov.in", "labelHi": "cybercrime.gov.in पर शिकायत करें", "url": "https://cybercrime.gov.in/" },
+    { "type": "call", "label": "Call 1930", "labelHi": "1930 पर कॉल करें", "number": "1930" }
+  ]
+}

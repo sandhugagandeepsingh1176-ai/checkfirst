@@ -1,0 +1,42 @@
+{
+  "id": "bank_kyc_card",
+  "version": 1,
+  "title": "Bank / KYC / card fraud",
+  "titleHi": "बैंक / KYC / कार्ड धोखाधड़ी",
+  "triggers": {
+    "scamTypes": ["bank_kyc_card"],
+    "keywords": ["\\bkyc\\b", "\\botp\\b", "\\bcvv\\b", "card (?:is )?blocked", "account (?:will be )?(?:blocked|suspended)", "pan (?:update|link)", "anydesk", "teamviewer", "quicksupport"]
+  },
+  "rules": [
+    {
+      "id": "bank-otp-pin",
+      "when": { "signal": "asksOtpOrPin" },
+      "severity": "danger",
+      "message": "You are asked to share an OTP, PIN, CVV or password. Banks never ask for an OTP or PIN, by call, SMS, WhatsApp or link.",
+      "messageHi": "आपसे OTP, PIN, CVV या पासवर्ड माँगा जा रहा है। बैंक कभी भी कॉल, SMS, WhatsApp या लिंक से OTP या PIN नहीं माँगते।",
+      "source": "RBI Kehta Hai (Reserve Bank of India public awareness)",
+      "sourceUrl": "https://rbikehtahai.rbi.org.in/"
+    },
+    {
+      "id": "bank-remote-access",
+      "when": { "any": [ { "signal": "remoteAccessApp" }, { "field": "identifiers.appNames", "op": "anyInList", "value": "remoteAccessApps" } ] },
+      "severity": "danger",
+      "message": "You are asked to install a screen-sharing or remote-access app (such as AnyDesk or TeamViewer). This gives the caller control of your phone and bank apps.",
+      "messageHi": "आपसे स्क्रीन-शेयरिंग या रिमोट-एक्सेस ऐप (जैसे AnyDesk या TeamViewer) इंस्टॉल करवाया जा रहा है। इससे कॉल करने वाले को आपके फ़ोन और बैंक ऐप का नियंत्रण मिल जाता है।",
+      "source": "RBI Kehta Hai (Reserve Bank of India public awareness)",
+      "sourceUrl": "https://rbikehtahai.rbi.org.in/"
+    },
+    {
+      "id": "bank-kyc-link-urgency",
+      "when": { "all": [ { "signal": "urgency" }, { "field": "identifiers.urls", "op": "nonEmpty" }, { "field": "text", "op": "textMatches", "value": "kyc|\\bpan\\b|aadhaar|blocked|suspend|update|बंद|ब्लॉक" } ] },
+      "severity": "danger",
+      "message": "An urgent \"update your KYC / PAN or your account will be blocked\" message with a link. Banks do not block accounts through SMS links; open your bank's own app or visit the branch instead.",
+      "messageHi": "लिंक के साथ \"KYC / PAN अपडेट करें वरना खाता बंद हो जाएगा\" जैसा जल्दबाज़ी वाला संदेश। बैंक SMS लिंक से खाते बंद नहीं करते; अपने बैंक का ऐप खोलें या शाखा जाएँ।",
+      "source": "RBI Kehta Hai (Reserve Bank of India public awareness)",
+      "sourceUrl": "https://rbikehtahai.rbi.org.in/"
+    }
+  ],
+  "actions": [
+    { "type": "call", "label": "Call 1930 if money has left your account", "labelHi": "पैसा कट गया हो तो 1930 पर कॉल करें", "number": "1930" }
+  ]
+}

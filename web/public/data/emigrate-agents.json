@@ -1,0 +1,10 @@
+{
+ "source": "eMigrate: list of active registered recruiting agents (MEA)",
+ "sourceUrl": "https://emigrate.gov.in/",
+ "fetchedAt": "2026-11-28",
+ "sample": true,
+ "items": [
+  "B-0000/DEMO/PER/1000+/5/0001/2024",
+  "B-0001/DEMO/PER/100/5/0002/2023"
+ ]
+}

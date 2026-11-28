@@ -1,0 +1,31 @@
+{
+  "id": "lottery_parcel",
+  "version": 1,
+  "title": "Lottery / prize / parcel-customs scam",
+  "titleHi": "लॉटरी / इनाम / पार्सल-कस्टम घोटाला",
+  "triggers": {
+    "scamTypes": ["lottery_parcel"],
+    "keywords": ["lottery", "lucky draw", "you have won", "\\bkbc\\b", "\\bprize\\b", "\\bparcel\\b", "courier", "customs duty", "clearance charge", "इनाम", "लॉटरी"]
+  },
+  "rules": [
+    {
+      "id": "lot-prize-not-entered",
+      "when": { "signal": "prizeNotEntered" },
+      "severity": "danger",
+      "message": "You are told you won a prize or lottery you never entered. You cannot win a contest you did not enter; the \"prize\" is bait for a fee.",
+      "messageHi": "आपको ऐसे इनाम या लॉटरी जीतने की बात बताई जा रही है जिसमें आपने कभी हिस्सा नहीं लिया। बिना हिस्सा लिए कोई इनाम नहीं जीतता; यह \"इनाम\" फ़ीस वसूलने का चारा है।",
+      "source": "RBI Kehta Hai: beware of fictitious lottery and prize offers",
+      "sourceUrl": "https://rbikehtahai.rbi.org.in/"
+    },
+    {
+      "id": "lot-parcel-fee",
+      "when": { "all": [ { "signal": "feeToReleaseParcel" }, { "field": "text", "op": "textMatches", "value": "(?:parcel|package|courier|consignment|shipment|customs)[^.\\n]{0,80}(?:fee|charge|duty|clearance|release)|(?:fee|charge|duty)[^.\\n]{0,60}(?:release|clear)" } ] },
+      "severity": "danger",
+      "message": "You are asked to pay a fee to release a parcel or customs package. Customs duty is never collected by phone, WhatsApp or a personal UPI ID.",
+      "messageHi": "पार्सल या कस्टम पैकेज छुड़ाने के लिए फ़ीस माँगी जा रही है। कस्टम ड्यूटी कभी भी फ़ोन, WhatsApp या किसी व्यक्ति की UPI ID से नहीं ली जाती।",
+      "source": "CBIC (Indian Customs) public advisory",
+      "sourceUrl": "https://www.cbic.gov.in/"
+    }
+  ],
+  "actions": []
+}

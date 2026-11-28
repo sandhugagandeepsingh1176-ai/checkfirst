@@ -1,0 +1,59 @@
+{
+  "_note": "All names, numbers, UPI IDs and links below are FICTIONAL. Phone numbers use the invalid prefix 00000, UPI IDs use the non-existent handle @exampleupi, links use example.com (RFC 2606). The web app renders each one as a chat screenshot (Try a sample) so the image pipeline can be demoed.",
+  "samples": [
+    {
+      "id": "investment",
+      "title": "VIP stock-tips group",
+      "sender": "VIP Stock Club 📈",
+      "text": "🔥 Join our VIP group for stock tips! Guaranteed 5% daily returns, zero risk. Download the TradeMax Pro app from this link: https://trademax-pro.example.com/app.apk. Pay ₹25,000 to UPI ID sebi.advisor@exampleupi to activate your account. You can withdraw anytime after you pay 10% tax."
+    },
+    {
+      "id": "digital_arrest",
+      "title": "Fake CBI video call",
+      "sender": "CBI Mumbai (Insp. R. Sharma)",
+      "text": "This is Inspector R. Sharma, CBI Mumbai. A parcel in your name contained drugs and an arrest warrant has been issued. Stay on this video call. Do not tell anyone, this is a confidential investigation. Transfer ₹1,50,000 as a verification amount to A/c No: 000012345678 IFSC EXMP0001234. Call +91 00000 12345 now."
+    },
+    {
+      "id": "bank_kyc_card",
+      "title": "KYC update SMS",
+      "sender": "AX-BANKKYC",
+      "text": "Dear customer, your bank account will be blocked today. Update KYC immediately: http://kyc-update.example.com. Share the OTP sent to your phone with our executive at +91 00000 23456. Install AnyDesk for verification."
+    },
+    {
+      "id": "sextortion",
+      "title": "Video-call blackmail",
+      "sender": "Unknown",
+      "text": "I have recorded our video call. Pay ₹20,000 or I will make your private video viral and send it to your family and friends. UPI: demo.blackmail@exampleupi"
+    },
+    {
+      "id": "ecommerce",
+      "title": "Too-good-to-be-true phone deal",
+      "sender": "MegaSale Offers",
+      "text": "iPhone at just ₹9,999! 90% off clearance sale, only today. Cash on delivery not available, pay only by UPI to megasale.offers@exampleupi. Order at https://megasale-store.example.com/iphone"
+    },
+    {
+      "id": "loan_app",
+      "title": "Instant loan, no documents",
+      "sender": "QuickCash",
+      "text": "Instant loan ₹50,000 approved! No CIBIL check, without documents. Download the QuickCash Loan app: https://quickcash.example.com/get.apk. Pay processing fee ₹2,999 to quickcash.loans@exampleupi."
+    },
+    {
+      "id": "overseas_job",
+      "title": "Data-entry job in Thailand",
+      "sender": "Global Jobs Agent",
+      "text": "Data entry job in Thailand, salary $1200/month, free food and stay. Tourist visa provided. You will land in Bangkok, our car will pick you and take you onward by road to the office. Service charge ₹1,50,000. Contact agent +91 00000 34567."
+    },
+    {
+      "id": "task_job",
+      "title": "Like videos, earn money",
+      "sender": "HR Priya (Part-time)",
+      "text": "Part time job! Like YouTube videos and earn ₹50 per like. You earned ₹150 today. Now complete a prepaid merchant task: deposit ₹5,000 to withdraw your earnings. Telegram: @easytask_hr_demo"
+    },
+    {
+      "id": "lottery_parcel",
+      "title": "KBC lucky-draw prize",
+      "sender": "+91 00000 45678",
+      "text": "Congratulations! You have won ₹25,00,000 in the KBC lucky draw. Your prize parcel is held at customs. Pay a clearance charge of ₹8,500 to release it. WhatsApp +91 00000 45678."
+    }
+  ]
+}

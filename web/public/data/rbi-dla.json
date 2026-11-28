@@ -1,0 +1,11 @@
+{
+ "source": "RBI: DLAs deployed by Regulated Entities (Citizen's Corner)",
+ "sourceUrl": "https://www.rbi.org.in/",
+ "fetchedAt": "2026-11-28",
+ "sample": true,
+ "items": [
+  "Demo Credit Line",
+  "Example \"Quick\" EMI",
+  "Sample FinServ"
+ ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "universal",
+  "version": 1,
+  "title": "Checks for every message",
+  "titleHi": "हर संदेश के लिए जाँच",
+  "triggers": { "always": true },
+  "rules": [
+    {
+      "id": "uni-otp",
+      "when": { "all": [ { "signal": "asksOtpOrPin" }, { "not": { "field": "scamTypeGuess", "op": "eq", "value": "bank_kyc_card" } } ] },
+      "severity": "danger",
+      "message": "You are asked for an OTP, PIN or password. No bank, company or government office will ever ask you for these.",
+      "messageHi": "आपसे OTP, PIN या पासवर्ड माँगा जा रहा है। कोई भी बैंक, कंपनी या सरकारी दफ़्तर कभी यह नहीं माँगता।",
+      "source": "RBI Kehta Hai (Reserve Bank of India public awareness)",
+      "sourceUrl": "https://rbikehtahai.rbi.org.in/"
+    },
+    {
+      "id": "uni-pressure",
+      "when": { "all": [ { "signal": "urgency" }, { "signal": "demandsMoney" } ] },
+      "severity": "warn",
+      "message": "The message pressures you to pay money urgently. Scammers rush you so you do not stop and check. Take five minutes and check every ID below.",
+      "messageHi": "संदेश आपको तुरंत पैसे देने का दबाव डाल रहा है। धोखेबाज़ जल्दी इसलिए करवाते हैं ताकि आप रुककर जाँच न करें। पाँच मिनट लें और नीचे दी गई हर ID जाँचें।",
+      "source": "National Cyber Crime Reporting Portal",
+      "sourceUrl": "https://cybercrime.gov.in/"
+    }
+  ],
+  "actions": []
+}

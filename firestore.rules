@@ -1,0 +1,29 @@
+rules_version = '2';
+// CheckFirst Firestore rules. Default deny. Clients never write: only Cloud Functions (Admin SDK) do.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAnalyst() { return signedIn() && request.auth.token.analyst == true && request.auth.token.email_verified == true; }
+
+    // reports/{hmac}: { type, count, firstSeen, lastSeen, scamType }. No raw identifiers.
+    // Any signed-in user may fetch ONE document by its exact HMAC id. Listing/querying is analysts only,
+    // so nobody can dump the collection.
+    match /reports/{hmacId} {
+      allow get: if signedIn() && hmacId.matches('^[0-9a-f]{64}$');
+      allow list: if isAnalyst() && request.query.limit <= 100;
+      allow write: if false;
+    }
+
+    // Anonymous weekly aggregates for the police/NGO dashboard.
+    match /weeklyStats/{week} {
+      allow read: if isAnalyst();
+      allow write: if false;
+    }
+
+    // Server-only bookkeeping (reporter dedupe, rate limits).
+    match /reporters/{id} { allow read, write: if false; }
+    match /rateLimits/{id} { allow read, write: if false; }
+
+    match /{document=**} { allow read, write: if false; }
+  }
+}

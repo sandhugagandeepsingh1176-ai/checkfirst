@@ -1,0 +1,31 @@
+{
+  "id": "task_job",
+  "version": 1,
+  "title": "Part-time \"task\" job scam",
+  "titleHi": "पार्ट-टाइम \"टास्क\" जॉब घोटाला",
+  "triggers": {
+    "scamTypes": ["task_job"],
+    "keywords": ["like (?:youtube )?videos", "rate hotels", "google reviews?", "part[- ]time job", "work from home", "prepaid task", "merchant task", "daily task"]
+  },
+  "rules": [
+    {
+      "id": "task-pay-to-withdraw",
+      "when": { "all": [ { "signal": "paidForSimpleTasks" }, { "any": [ { "signal": "asksToPayToWithdraw" }, { "signal": "demandsMoney" } ] } ] },
+      "severity": "danger",
+      "message": "You were paid small amounts for simple tasks (liking videos, rating hotels) and are now asked to pay a deposit or \"prepaid task\" to continue or withdraw. This is the classic task scam: the deposit is never returned.",
+      "messageHi": "पहले आसान कामों (वीडियो लाइक, होटल रेटिंग) के छोटे पैसे मिले और अब आगे बढ़ने या पैसे निकालने के लिए डिपॉज़िट या \"प्रीपेड टास्क\" माँगा जा रहा है। यह टास्क घोटाला है: डिपॉज़िट कभी वापस नहीं आता।",
+      "source": "I4C advisory on task-based / part-time job fraud",
+      "sourceUrl": "https://cybercrime.gov.in/"
+    },
+    {
+      "id": "task-paid-simple-tasks",
+      "when": { "all": [ { "signal": "paidForSimpleTasks" }, { "not": { "any": [ { "signal": "asksToPayToWithdraw" }, { "signal": "demandsMoney" } ] } } ] },
+      "severity": "warn",
+      "message": "You are offered money for liking videos, following accounts or rating hotels. Real companies do not pay for this; it is the first step of the task scam.",
+      "messageHi": "वीडियो लाइक करने, अकाउंट फ़ॉलो करने या होटल रेट करने के पैसे देने की बात है। असली कंपनियाँ इसके पैसे नहीं देतीं; यह टास्क घोटाले का पहला क़दम है।",
+      "source": "I4C advisory on task-based / part-time job fraud",
+      "sourceUrl": "https://cybercrime.gov.in/"
+    }
+  ],
+  "actions": []
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>CheckFirst: free scam checker for India (UPI, digital arrest, loan apps, fake jobs)</title>
+  <meta name="description" content="Check a WhatsApp screenshot, SMS, link, QR code or job offer for scams before you pay. Reads it privately on your device and checks SEBI, RBI, eMigrate and I4C rules." />
+  <meta name="keywords" content="scam checker India, digital arrest, UPI fraud check, SEBI @valid UPI, RBI loan app list, eMigrate agent check, I4C suspect registry, 1930 cyber helpline" />
+  <link rel="canonical" href="__SITE__/" />
+  <link rel="alternate" hreflang="en-IN" href="__SITE__/" />
+  <link rel="alternate" hreflang="hi-IN" href="__SITE__/?lang=hi" />
+  <link rel="alternate" hreflang="x-default" href="__SITE__/" />
+  <meta name="theme-color" content="#1d4ed8" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f2a66" media="(prefers-color-scheme: dark)" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="referrer" content="no-referrer" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icon-maskable.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CheckFirst" />
+  <meta property="og:title" content="CheckFirst: check a message for scams before you pay" />
+  <meta property="og:description" content="India built five anti-scam databases. CheckFirst checks all of them for you, from one screenshot. Private: reads it on your device." />
+  <meta property="og:url" content="__SITE__/" />
+  <meta property="og:image" content="__SITE__/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_IN" />
+  <meta property="og:locale:alternate" content="hi_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "CheckFirst",
+        "url": "__SITE__/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web, Android",
+        "inLanguage": ["en-IN", "hi-IN"],
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "description": "Free scam checker for India. Reads a screenshot, chat, link or QR code on the device with Gemini Nano and checks it against SEBI, RBI, eMigrate and I4C rules.",
+        "license": "https://www.apache.org/licenses/LICENSE-2.0"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "Is \"digital arrest\" legal in India?", "acceptedAnswer": { "@type": "Answer", "text": "No. Digital arrest is not a legal procedure in India. The CBI, ED, police, customs or a judge never arrest anyone over a video call or ask for money to \"verify\" you. Hang up and call 1930." } },
+          { "@type": "Question", "name": "How do I know if a stock broker's UPI ID is genuine?", "acceptedAnswer": { "@type": "Answer", "text": "SEBI-registered brokers and mutual funds collect money through validated UPI IDs that use an @valid handle, for example name.brk@validbank. You can verify the UPI ID or bank account on SEBI Check before paying." } },
+          { "@type": "Question", "name": "How much can an overseas recruiting agent charge?", "acceptedAnswer": { "@type": "Answer", "text": "A registered recruiting agent may charge at most ₹30,000 plus 18% GST (₹35,400) and must give a receipt. The agent must be registered on eMigrate. A job on a tourist or visit visa is illegal." } },
+          { "@type": "Question", "name": "Where can I check if a phone number or UPI ID is linked to fraud?", "acceptedAnswer": { "@type": "Answer", "text": "Use the I4C Suspect Registry on cybercrime.gov.in (Report & Check Suspect). CheckFirst copies each number or UPI ID for you and opens the official page." } },
+          { "@type": "Question", "name": "Does CheckFirst upload my screenshots?", "acceptedAnswer": { "@type": "Answer", "text": "No. Screenshots are read on your device by Gemini Nano. Cloud reading happens only if you tap \"Read with cloud\", and never for sextortion cases. Crowd reports store only a keyed hash of an ID, never the message." } }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#check">Skip to the checker</a>
+  <header class="top">
+    <a class="brand" href="/" aria-label="CheckFirst home">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2z" fill="currentColor"/><path d="m10.5 16.5 4 4 7.5-8" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>CheckFirst</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" id="large-toggle" class="chip" aria-pressed="false" data-i18n="largeText">Large text</button>
+      <button type="button" id="lang-toggle" class="chip" lang="hi" data-i18n="language">हिंदी</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <h1 id="hero-title" data-i18n="tagline">Got a message asking for money? Check first.</h1>
+      <p class="lede" data-i18n="heroSub">Share a screenshot, chat, link or QR code. CheckFirst reads it on your device and checks it against India's official anti-scam rules and registries.</p>
+      <div class="ai-row">
+        <span id="ai-chip" class="ai-chip" role="status" hidden></span>
+        <button type="button" id="btn-prepare" class="btn btn-ghost" hidden data-i18n="prepare">Prepare on-device AI</button>
+        <progress id="prepare-progress" max="1" value="0" hidden aria-label="On-device AI download progress"></progress>
+      </div>
+      <p id="offline-banner" class="banner" hidden data-i18n="offline"></p>
+    </section>
+
+    <section id="check" class="card check" aria-label="Check a message">
+      <form id="check-form" novalidate>
+        <label class="drop" id="drop" for="file">
+          <input id="file" type="file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+          <span class="drop-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m4 16 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="9" r="1.6" fill="currentColor"/></svg>
+          </span>
+          <span><strong data-i18n="dropTitle">Add a screenshot or QR code</strong><br /><small data-i18n="dropHint">Tap to choose, or drop / paste an image here</small></span>
+          <img id="preview" alt="Selected screenshot preview" hidden />
+        </label>
+        <label for="text" class="field-label" data-i18n="textLabel">Or paste the message, link or app name</label>
+        <textarea id="text" rows="5" maxlength="8000" spellcheck="false" autocomplete="off" data-i18n-placeholder="textPlaceholder"></textarea>
+        <div class="row">
+          <button type="submit" id="btn-check" class="btn btn-primary" data-i18n="check">Check now</button>
+          <select id="sample-select" aria-label="Try a fictional sample">
+            <option value="" data-i18n="sample">Try a fictional sample</option>
+          </select>
+          <button type="button" id="btn-clear" class="btn btn-ghost" data-i18n="clear">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
+
+    <section class="card info" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions people ask</h2>
+      <details><summary>Is "digital arrest" legal in India?</summary><p>No. Digital arrest is not a legal procedure in India. The CBI, ED, police, customs or a judge never arrest anyone over a video call or ask for money to "verify" you. Hang up and call 1930.</p></details>
+      <details><summary>How do I know if a stock broker's UPI ID is genuine?</summary><p>SEBI-registered brokers and mutual funds collect money through validated UPI IDs that use an <code>@valid</code> handle, for example <code>name.brk@validbank</code>. Verify the UPI ID or bank account on SEBI Check before paying.</p></details>
+      <details><summary>How much can an overseas recruiting agent charge?</summary><p>At most ₹30,000 plus 18% GST (₹35,400), with a receipt, and the agent must be registered on eMigrate. A job offered on a tourist or visit visa is illegal.</p></details>
+      <details><summary>Where can I check if a number or UPI ID is linked to fraud?</summary><p>The I4C Suspect Registry on cybercrime.gov.in (Report &amp; Check Suspect). CheckFirst copies each ID for you and opens the official page.</p></details>
+      <details><summary>Does CheckFirst upload my screenshots?</summary><p>No. Screenshots are read on your device. Cloud reading happens only if you tap "Read with cloud", and never for sextortion cases. Crowd reports store only a keyed hash of an ID, never the message.</p></details>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="disclaimer">CheckFirst gives a risk level with reasons, not a guarantee. It is not affiliated with I4C, SEBI, RBI or MEA. Always verify on the official portal.</p>
+    <p id="lists-freshness" class="muted"></p>
+    <p class="muted">Emergency: call <a href="tel:1930">1930</a> · <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> · Open source (Apache-2.0)</p>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="banner">CheckFirst needs JavaScript to read messages. In an emergency call 1930 or visit cybercrime.gov.in.</p></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+  "id": "investment",
+  "version": 1,
+  "title": "Investment / stock-tip / trading-app scam",
+  "titleHi": "निवेश / स्टॉक टिप / ट्रेडिंग ऐप घोटाला",
+  "triggers": {
+    "scamTypes": ["investment"],
+    "keywords": ["stock tips?", "trading app", "ipo allotment", "vip group", "demat", "share market", "crypto", "intraday"]
+  },
+  "rules": [
+    {
+      "id": "inv-upi-not-valid",
+      "when": { "field": "identifiers.upiIds", "op": "anyNotMatch", "value": "@valid[a-z0-9]+$" },
+      "severity": "danger",
+      "message": "You are asked to pay an investment UPI ID that is not an \"@valid\" handle. SEBI-registered brokers and mutual funds collect money through validated \"@valid\" UPI IDs (for example name.brk@validbank).",
+      "messageHi": "निवेश के लिए जिस UPI ID पर पैसे माँगे जा रहे हैं वह \"@valid\" हैंडल नहीं है। SEBI-पंजीकृत ब्रोकर और म्यूचुअल फंड \"@valid\" UPI ID से ही पैसे लेते हैं।",
+      "source": "SEBI circular on validated UPI handles (11 June 2025) and SEBI Check",
+      "sourceUrl": "https://siportal.sebi.gov.in/intermediary/sebi-check"
+    },
+    {
+      "id": "inv-guaranteed-returns",
+      "when": { "signal": "guaranteedReturns" },
+      "severity": "danger",
+      "message": "The message promises guaranteed or fixed high returns. No SEBI-registered intermediary is allowed to guarantee returns on market investments.",
+      "messageHi": "संदेश में पक्का या तय ऊँचा रिटर्न देने का वादा है। कोई भी SEBI-पंजीकृत संस्था बाज़ार निवेश पर रिटर्न की गारंटी नहीं दे सकती।",
+      "source": "SEBI investor awareness (investor.sebi.gov.in)",
+      "sourceUrl": "https://investor.sebi.gov.in/"
+    },
+    {
+      "id": "inv-pay-to-withdraw",
+      "when": { "signal": "asksToPayToWithdraw" },
+      "severity": "danger",
+      "message": "You are asked to pay a tax, fee or \"unlock charge\" before you can withdraw your profits. Real brokers deduct charges from your balance; they never ask for a fresh payment to release it.",
+      "messageHi": "मुनाफ़ा निकालने से पहले टैक्स, फ़ीस या \"अनलॉक चार्ज\" माँगा जा रहा है। असली ब्रोकर शुल्क आपके बैलेंस से काटते हैं, अलग से भुगतान नहीं माँगते।",
+      "source": "I4C advisory on investment fraud (cybercrime.gov.in)",
+      "sourceUrl": "https://cybercrime.gov.in/"
+    },
+    {
+      "id": "inv-vip-group-sideloaded-app",
+      "when": { "all": [ { "signal": "vipGroup" }, { "signal": "appInstallFromLink" } ] },
+      "severity": "warn",
+      "message": "A \"VIP\" WhatsApp/Telegram group is asking you to install a trading app from a link instead of the Play Store or App Store. Check the broker on SEBI Check before sending any money.",
+      "messageHi": "एक \"VIP\" WhatsApp/Telegram ग्रुप आपसे Play Store की जगह लिंक से ट्रेडिंग ऐप इंस्टॉल करवा रहा है। पैसे भेजने से पहले SEBI Check पर ब्रोकर जाँचें।",
+      "source": "SEBI Check (intermediary verification)",
+      "sourceUrl": "https://siportal.sebi.gov.in/intermediary/sebi-check"
+    }
+  ],
+  "actions": [
+    { "type": "copyAndOpen", "label": "Copy UPI ID and open SEBI Check", "labelHi": "UPI ID कॉपी करें और SEBI Check खोलें", "copyField": "identifiers.upiIds", "url": "https://siportal.sebi.gov.in/intermediary/sebi-check" },
+    { "type": "copyAndOpen", "label": "Copy bank account and open SEBI Check", "labelHi": "बैंक खाता कॉपी करें और SEBI Check खोलें", "copyField": "identifiers.bankAccounts", "url": "https://siportal.sebi.gov.in/intermediary/sebi-check" }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "overseas_job",
+  "version": 1,
+  "title": "Fake overseas job / scam-compound recruitment",
+  "titleHi": "नकली विदेशी नौकरी / स्कैम-कंपाउंड भर्ती",
+  "triggers": {
+    "scamTypes": ["overseas_job"],
+    "keywords": ["\\bvisa\\b", "abroad", "overseas", "offer letter", "data entry .{0,20}(?:thailand|cambodia|laos|myanmar|dubai)", "work permit", "recruitment agent"]
+  },
+  "rules": [
+    {
+      "id": "job-tourist-visa",
+      "when": { "field": "signals.visaType", "op": "in", "value": ["tourist", "visit", "visitor", "on arrival", "visa on arrival"] },
+      "severity": "danger",
+      "message": "The job is offered on a tourist or visit visa. Working abroad on a tourist/visit visa is illegal and is how most victims are trafficked into scam compounds. A genuine overseas job needs an employment visa.",
+      "messageHi": "नौकरी टूरिस्ट या विज़िट वीज़ा पर दी जा रही है। टूरिस्ट/विज़िट वीज़ा पर विदेश में काम करना ग़ैरक़ानूनी है और ज़्यादातर लोग इसी तरह स्कैम कंपाउंड में फँसाए जाते हैं। असली विदेशी नौकरी के लिए रोज़गार वीज़ा चाहिए।",
+      "source": "Ministry of External Affairs advisory on fake job offers",
+      "sourceUrl": "https://www.mea.gov.in/"
+    },
+    {
+      "id": "job-no-licence",
+      "when": { "all": [ { "field": "scamTypeGuess", "op": "eq", "value": "overseas_job" }, { "field": "identifiers.agentLicenceNumbers", "op": "empty" } ] },
+      "severity": "danger",
+      "message": "No recruiting-agent licence (RC) number is shown. Under the Emigration Act, 1983 only agents registered on eMigrate may recruit Indians for jobs abroad, and they must show their registration number.",
+      "messageHi": "भर्ती एजेंट का लाइसेंस (RC) नंबर नहीं दिया गया है। प्रवास अधिनियम 1983 के तहत केवल eMigrate पर पंजीकृत एजेंट ही विदेश में नौकरी के लिए भर्ती कर सकते हैं।",
+      "source": "Emigration Act, 1983 / eMigrate registered recruiting agents",
+      "sourceUrl": "https://emigrate.gov.in/"
+    },
+    {
+      "id": "job-licence-not-listed",
+      "when": { "field": "identifiers.agentLicenceNumbers", "op": "anyNotInList", "value": "emigrateAgents" },
+      "severity": "danger",
+      "message": "The agent licence number is not in CheckFirst's copy of the eMigrate list of active registered recruiting agents. Check it on eMigrate before paying anything.",
+      "messageHi": "एजेंट का लाइसेंस नंबर eMigrate की सक्रिय पंजीकृत एजेंट सूची (CheckFirst की कॉपी) में नहीं है। कुछ भी देने से पहले eMigrate पर जाँचें।",
+      "source": "eMigrate: list of active recruiting agents",
+      "sourceUrl": "https://emigrate.gov.in/"
+    },
+    {
+      "id": "job-fee-over-cap",
+      "when": { "field": "signals.feeAmountInr", "op": "gt", "value": { "config": "feeCapInr" } },
+      "severity": "danger",
+      "message": "The recruitment fee is above the legal cap of ₹30,000 + 18% GST (₹35,400). Registered agents cannot charge more, and must give you a receipt.",
+      "messageHi": "भर्ती फ़ीस क़ानूनी सीमा ₹30,000 + 18% GST (₹35,400) से ज़्यादा है। पंजीकृत एजेंट इससे ज़्यादा नहीं ले सकते और उन्हें रसीद देनी होती है।",
+      "source": "MEA advisory on overcharging by recruiting agents (Emigration Rules)",
+      "sourceUrl": "https://www.mea.gov.in/"
+    },
+    {
+      "id": "job-hub-by-road",
+      "when": { "all": [ { "field": "signals.landingCity", "op": "in", "value": { "config": "hubCities" } }, { "signal": "onwardTravelByRoad" } ] },
+      "severity": "warn",
+      "message": "You land in a regional hub city and are then taken onward \"by road\". This is the route used to move job-seekers across borders into scam compounds in Myanmar, Cambodia and Laos.",
+      "messageHi": "आपको किसी हब शहर में उतारकर आगे \"सड़क से\" ले जाने की बात है। इसी रास्ते से नौकरी चाहने वालों को म्यांमार, कंबोडिया और लाओस के स्कैम कंपाउंड में पहुँचाया जाता है।",
+      "source": "MEA advisories on fake job rackets in South-East Asia",
+      "sourceUrl": "https://www.mea.gov.in/"
+    }
+  ],
+  "actions": [
+    { "type": "copyAndOpen", "label": "Copy licence number and open eMigrate", "labelHi": "लाइसेंस नंबर कॉपी करें और eMigrate खोलें", "copyField": "identifiers.agentLicenceNumbers", "url": "https://emigrate.gov.in/" }
+  ]
+}

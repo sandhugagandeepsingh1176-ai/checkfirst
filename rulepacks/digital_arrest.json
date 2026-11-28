@@ -1,0 +1,47 @@
+{
+  "id": "digital_arrest",
+  "version": 1,
+  "title": "\"Digital arrest\" / fake officer scam",
+  "titleHi": "\"डिजिटल अरेस्ट\" / नकली अफ़सर घोटाला",
+  "triggers": {
+    "scamTypes": ["digital_arrest"],
+    "keywords": ["digital arrest", "\\bcbi\\b", "enforcement directorate", "narcotics", "customs officer", "money laundering", "arrest warrant", "डिजिटल अरेस्ट"]
+  },
+  "rules": [
+    {
+      "id": "da-core-pattern",
+      "when": {
+        "count": [
+          { "any": [ { "signal": "videoCallByOfficial" }, { "signal": "impersonatesOfficial" } ] },
+          { "signal": "threatOfArrest" },
+          { "signal": "demandsMoney" },
+          { "signal": "asksSecrecy" }
+        ],
+        "min": 3
+      },
+      "severity": "danger",
+      "message": "Digital arrest is not a legal procedure in India. The CBI, ED, police, customs or a judge never arrest anyone over a video call or ask for a \"verification transfer\". Hang up and call 1930.",
+      "messageHi": "भारत में \"डिजिटल अरेस्ट\" जैसी कोई कानूनी प्रक्रिया नहीं है। CBI, ED, पुलिस, कस्टम या जज कभी वीडियो कॉल पर गिरफ़्तार नहीं करते और न ही \"वेरिफ़िकेशन ट्रांसफ़र\" माँगते हैं। कॉल काटें और 1930 पर फ़ोन करें।",
+      "source": "I4C / Ministry of Home Affairs advisory on digital arrest",
+      "sourceUrl": "https://pib.gov.in/PressReleasePage.aspx?PRID=2110809"
+    },
+    {
+      "id": "da-officer-threat",
+      "when": {
+        "all": [
+          { "any": [ { "signal": "videoCallByOfficial" }, { "signal": "impersonatesOfficial" } ] },
+          { "count": [ { "signal": "threatOfArrest" }, { "signal": "demandsMoney" }, { "signal": "asksSecrecy" } ], "min": 1 },
+          { "not": { "count": [ { "signal": "threatOfArrest" }, { "signal": "demandsMoney" }, { "signal": "asksSecrecy" } ], "min": 2 } }
+        ]
+      },
+      "severity": "warn",
+      "message": "Someone claiming to be an officer is threatening you, asking for money or telling you to keep it secret. Real agencies send written notices; they do not keep you on a video call. Verify by calling the agency's official number yourself.",
+      "messageHi": "कोई अफ़सर बनकर आपको धमका रहा है, पैसे माँग रहा है या बात छिपाने को कह रहा है। असली एजेंसियाँ लिखित नोटिस भेजती हैं, वीडियो कॉल पर नहीं रोकतीं। एजेंसी के आधिकारिक नंबर पर ख़ुद फ़ोन करके जाँचें।",
+      "source": "I4C advisory: officials do not arrest people over video calls",
+      "sourceUrl": "https://cybercrime.gov.in/"
+    }
+  ],
+  "actions": [
+    { "type": "call", "label": "Call 1930 now", "labelHi": "अभी 1930 पर कॉल करें", "number": "1930" }
+  ]
+}
