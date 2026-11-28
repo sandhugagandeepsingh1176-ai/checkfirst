@@ -12,8 +12,8 @@
     "lists:sample": "node scripts/build-lists.ts --rbi scripts/input/rbi-dla.sample.csv --emigrate scripts/input/emigrate-agents.sample.csv --sample",
     "rulepacks": "node scripts/upload-rulepacks.ts",
     "analyst": "node scripts/set-analyst.ts",
-    "deploy": "npm run build && npm run rulepacks && firebase deploy --only hosting,firestore,functions,remoteconfig",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-checkfirst \"node --test tests/*.test.js\""
+    "deploy": "npm run build && npm run rulepacks && npx -y firebase-tools@15 deploy --only hosting,firestore,functions,remoteconfig",
+    "test:rules": "npx -y firebase-tools@15 emulators:exec --only firestore --project demo-checkfirst \"node --test tests/*.test.js\""
   },
   "engines": {
     "node": ">=22.18"
@@ -21,7 +21,9 @@
   "devDependencies": {
     "@firebase/rules-unit-testing": "^6.0.0",
     "firebase": "^13.4.0",
-    "firebase-admin": "^14.5.1",
-    "firebase-tools": "^15.37.0"
+    "firebase-admin": "^14.5.1"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7"
   }
 }
