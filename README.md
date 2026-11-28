@@ -1,5 +1,7 @@
 # CheckFirst: one-screenshot scam checker for India
 
+[![CI](https://github.com/sandhugagandeepsingh1176-ai/checkfirst/actions/workflows/ci.yml/badge.svg)](https://github.com/sandhugagandeepsingh1176-ai/checkfirst/actions/workflows/ci.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+
 > **India built five anti-scam databases. CheckFirst is the first app that checks all of them for you, from one screenshot.**
 
 Share a screenshot, chat, link, QR code, offer letter or app name. CheckFirst:
@@ -141,7 +143,7 @@ The repo ships **fictional sample lists** (`npm run lists:sample`), and the UI l
 ### 5. Run, test, deploy
 ```bash
 npm run dev            # http://localhost:5173 (App Check debug token: set VITE_APPCHECK_DEBUG=true in web/.env)
-npm test               # web (54 tests) + functions
+npm test               # web (55 tests) + functions
 npm run test:rules     # Firestore security rules on the emulator
 npm run deploy         # builds, writes remoteconfig.template.json from rulepacks/, deploys hosting, rules, functions, Remote Config
 npm run analyst -- officer@example.org     # grant the dashboard "analyst" claim (needs gcloud ADC)
