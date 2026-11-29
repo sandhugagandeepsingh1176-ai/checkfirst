@@ -7,9 +7,7 @@
   <meta name="description" content="Check a WhatsApp screenshot, SMS, link, QR code or job offer for scams before you pay. Reads it privately on your device and checks SEBI, RBI, eMigrate and I4C rules." />
   <meta name="keywords" content="scam checker India, digital arrest, UPI fraud check, SEBI @valid UPI, RBI loan app list, eMigrate agent check, I4C suspect registry, 1930 cyber helpline" />
   <link rel="canonical" href="__SITE__/" />
-  <link rel="alternate" hreflang="en-IN" href="__SITE__/" />
-  <link rel="alternate" hreflang="hi-IN" href="__SITE__/?lang=hi" />
-  <link rel="alternate" hreflang="x-default" href="__SITE__/" />
+  <!--HREFLANG-->
   <meta name="theme-color" content="#1d4ed8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f2a66" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
@@ -61,7 +59,7 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#check">Skip to the checker</a>
+  <a class="skip" href="#check" data-i18n="skip">Skip to the checker</a>
   <header class="top">
     <a class="brand" href="/" aria-label="CheckFirst home">
       <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7L16 2z" fill="currentColor"/><path d="m10.5 16.5 4 4 7.5-8" fill="none" stroke="var(--accent-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -69,14 +67,18 @@
     </a>
     <div class="top-actions">
       <button type="button" id="large-toggle" class="chip" aria-pressed="false" data-i18n="largeText">Large text</button>
-      <button type="button" id="lang-toggle" class="chip" lang="hi" data-i18n="language">हिंदी</button>
+      <label class="lang-pick">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        <span class="sr-only" data-i18n="languageLabel">Language</span>
+        <select id="lang-select" class="chip"></select>
+      </label>
     </div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title" data-i18n="tagline">Got a message asking for money? Check first.</h1>
-      <p class="lede" data-i18n="heroSub">Share a screenshot, chat, link or QR code. CheckFirst reads it on your device and checks it against India's official anti-scam rules and registries.</p>
+      <p class="lede" data-i18n="heroSub">Share a screenshot, chat, link, QR code or a screen recording. CheckFirst reads it on your device and checks it against India's official anti-scam rules and registries.</p>
       <div class="ai-row">
         <span id="ai-chip" class="ai-chip" role="status" hidden></span>
         <button type="button" id="btn-prepare" class="btn btn-ghost" hidden data-i18n="prepare">Prepare on-device AI</button>
@@ -95,11 +97,23 @@
           <span><strong data-i18n="dropTitle">Add a screenshot or QR code</strong><br /><small data-i18n="dropHint">Tap to choose, or drop / paste an image here</small></span>
           <img id="preview" alt="Selected screenshot preview" hidden />
         </label>
+        <div class="record" id="record" hidden>
+          <button type="button" id="btn-record" class="btn btn-ghost btn-record" aria-pressed="false"><span class="rec-dot" aria-hidden="true"></span><span id="record-label" data-i18n="recordScreen">Record screen</span></button>
+          <p class="muted small" id="record-status" role="status" data-i18n="recordHint">Open the chat (for example WhatsApp Web), start recording and scroll slowly. CheckFirst keeps the clearest frames. The recording never leaves your device.</p>
+          <div id="frames" class="frames" hidden>
+            <p class="small" data-i18n="framesTitle">Frames from your recording. Tap one to check it.</p>
+            <div id="frame-strip" class="frame-strip" role="list"></div>
+            <div class="row">
+              <button type="button" id="btn-check-frames" class="btn" data-i18n="checkAllFrames">Check all frames</button>
+              <a id="save-recording" class="btn btn-ghost" download="checkfirst-recording.webm" hidden data-i18n="saveRecording">Save recording</a>
+            </div>
+          </div>
+        </div>
         <label for="text" class="field-label" data-i18n="textLabel">Or paste the message, link or app name</label>
         <textarea id="text" rows="5" maxlength="8000" spellcheck="false" autocomplete="off" data-i18n-placeholder="textPlaceholder"></textarea>
         <div class="row">
           <button type="submit" id="btn-check" class="btn btn-primary" data-i18n="check">Check now</button>
-          <select id="sample-select" aria-label="Try a fictional sample">
+          <select id="sample-select" aria-label="Try a fictional sample" data-i18n-label="sample">
             <option value="" data-i18n="sample">Try a fictional sample</option>
           </select>
           <button type="button" id="btn-clear" class="btn btn-ghost" data-i18n="clear">Clear</button>
@@ -110,12 +124,12 @@
     <section id="result" class="result" aria-live="polite" tabindex="-1" hidden></section>
 
     <section class="card info" aria-labelledby="faq-title">
-      <h2 id="faq-title">Questions people ask</h2>
-      <details><summary>Is "digital arrest" legal in India?</summary><p>No. Digital arrest is not a legal procedure in India. The CBI, ED, police, customs or a judge never arrest anyone over a video call or ask for money to "verify" you. Hang up and call 1930.</p></details>
-      <details><summary>How do I know if a stock broker's UPI ID is genuine?</summary><p>SEBI-registered brokers and mutual funds collect money through validated UPI IDs that use an <code>@valid</code> handle, for example <code>name.brk@validbank</code>. Verify the UPI ID or bank account on SEBI Check before paying.</p></details>
-      <details><summary>How much can an overseas recruiting agent charge?</summary><p>At most ₹30,000 plus 18% GST (₹35,400), with a receipt, and the agent must be registered on eMigrate. A job offered on a tourist or visit visa is illegal.</p></details>
-      <details><summary>Where can I check if a number or UPI ID is linked to fraud?</summary><p>The I4C Suspect Registry on cybercrime.gov.in (Report &amp; Check Suspect). CheckFirst copies each ID for you and opens the official page.</p></details>
-      <details><summary>Does CheckFirst upload my screenshots?</summary><p>No. Screenshots are read on your device. Cloud reading happens only if you tap "Read with cloud", and never for sextortion cases. Crowd reports store only a keyed hash of an ID, never the message.</p></details>
+      <h2 id="faq-title" data-i18n="faqTitle">Questions people ask</h2>
+      <details><summary data-i18n="faq1q">Is &quot;digital arrest&quot; legal in India?</summary><p data-i18n="faq1a">No. Digital arrest is not a legal procedure in India. The CBI, ED, police, customs or a judge never arrest anyone over a video call or ask for money to &quot;verify&quot; you. Hang up and call 1930.</p></details>
+      <details><summary data-i18n="faq2q">How do I know if a stock broker's UPI ID is genuine?</summary><p data-i18n="faq2a">SEBI-registered brokers and mutual funds collect money through validated UPI IDs that use an @valid handle, for example name.brk@validbank. Verify the UPI ID or bank account on SEBI Check before paying.</p></details>
+      <details><summary data-i18n="faq3q">How much can an overseas recruiting agent charge?</summary><p data-i18n="faq3a">At most ₹30,000 plus 18% GST (₹35,400), with a receipt, and the agent must be registered on eMigrate. A job offered on a tourist or visit visa is illegal.</p></details>
+      <details><summary data-i18n="faq4q">Where can I check if a number or UPI ID is linked to fraud?</summary><p data-i18n="faq4a">The I4C Suspect Registry on cybercrime.gov.in (Report &amp; Check Suspect). CheckFirst copies each ID for you and opens the official page.</p></details>
+      <details><summary data-i18n="faq5q">Does CheckFirst upload my screenshots or recordings?</summary><p data-i18n="faq5a">No. Screenshots and screen recordings are read on your device. Cloud reading happens only if you tap &quot;Read with cloud&quot;, and never for sextortion cases. Crowd reports store only a keyed hash of an ID, never the message.</p></details>
     </section>
   </main>
 

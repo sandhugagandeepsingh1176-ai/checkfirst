@@ -19,7 +19,7 @@
   --focus: #0b2a5b;
   --radius: 14px;
   --shadow: 0 1px 0 rgba(11, 42, 91, .05), 0 8px 24px -12px rgba(29, 78, 216, .22);
-  --font: "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --font: "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Gurmukhi", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Oriya", "Nirmala UI", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "Roboto Mono", Consolas, monospace;
   color-scheme: light;
 }
@@ -49,8 +49,8 @@ body {
 a { color: inherit; text-underline-offset: 3px; }
 code, pre { font-family: var(--mono); font-size: .92em; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 8px; z-index: 10; }
-.skip:focus { left: 8px; }
+.skip { position: absolute; inset-inline-start: -999px; top: 8px; background: var(--ink); color: var(--paper); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+.skip:focus { inset-inline-start: 8px; }
 .muted { color: var(--muted); }
 .small { font-size: .85rem; }
 .pre { white-space: pre-wrap; }
@@ -171,7 +171,7 @@ textarea:focus, select:focus { border-color: var(--focus); outline: none; box-sh
 .pill-danger { background: var(--danger); color: #fff; text-transform: none; }
 
 .flags { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-.flag { border-left: 4px solid var(--warn); padding: 4px 0 4px 14px; }
+.flag { border-inline-start: 4px solid var(--warn); padding-block: 4px; padding-inline: 14px 0; }
 .flag-danger { border-color: var(--danger); }
 .flag p { margin: 2px 0; }
 .flag-sev { font-size: .72rem; font-weight: 900; letter-spacing: .08em; color: var(--warn); }
@@ -231,3 +231,27 @@ details p { margin: 8px 0 0; }
   .verdict-icon { width: 44px; height: 44px; font-size: 1.5rem; }
   .bar { grid-template-columns: 96px 1fr 40px; }
 }
+
+/* ---------- right-to-left (Urdu) ---------- */
+[dir="rtl"] body { --font: "Noto Nastaliq Urdu", "Noto Naskh Arabic", "Segoe UI", "Nirmala UI", system-ui, sans-serif; line-height: 1.9; }
+[dir="rtl"] .id-value, [dir="rtl"] code, [dir="rtl"] .redacted, [dir="rtl"] textarea { direction: ltr; unicode-bidi: plaintext; }
+
+/* ---------- language picker ---------- */
+.lang-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); }
+.lang-pick select.chip { appearance: auto; padding-block: 5px; max-width: 46vw; }
+
+/* ---------- screen recording ---------- */
+.record { margin-top: 12px; display: grid; gap: 6px; justify-items: start; }
+.record > p { margin: 0; }
+.btn-record { gap: 10px; }
+.rec-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 25%, transparent); }
+.btn-record.recording { border-color: var(--danger); color: var(--danger); }
+.btn-record.recording .rec-dot { animation: rec 1s ease-in-out infinite; }
+@keyframes rec { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .btn-record.recording .rec-dot { animation: none; } }
+.frames { width: 100%; }
+.frames > p { margin: 8px 0 6px; }
+.frame-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+.frame { flex: none; width: 96px; height: 64px; padding: 0; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--paper); cursor: pointer; scroll-snap-align: start; }
+.frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame.selected { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 35%, transparent); }

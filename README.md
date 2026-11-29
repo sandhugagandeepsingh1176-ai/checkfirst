@@ -4,7 +4,7 @@
 
 > **India built five anti-scam databases. CheckFirst is the first app that checks all of them for you, from one screenshot.**
 
-Share a screenshot, chat, link, QR code, offer letter or app name. CheckFirst:
+Share a screenshot, screen recording, chat, link, QR code, offer letter or app name. CheckFirst:
 
 1. **reads it on the device** with Gemini Nano (Firebase AI Logic hybrid inference): the chat never leaves the phone;
 2. **works out the scam type and extracts every identifier**: UPI IDs, phone numbers, bank accounts + IFSC, links, app names, agent licence numbers, fees, visa type, "officer" names;
@@ -16,7 +16,147 @@ CheckFirst does **not** claim to detect all scams. It gives a risk level with re
 
 Built for **#BuildHybridAI** (Firebase AI Logic hybrid inference). Web (Chrome + Gemini Nano) and Android (Gemini Nano via ML Kit Prompt API).
 
+## Features
+
+| Area | What it does |
+|---|---|
+| **Inputs** | Screenshot (upload, drag-and-drop, paste), **screen recording**, pasted text/links, QR codes (decoded on device), Android "Share to CheckFirst", web share target, 9 fictional demo samples |
+| **Screen recording** | Share a window or tab (e.g. WhatsApp Web) and scroll; CheckFirst keeps up to 12 distinct frames (near-duplicates skipped), lets you check one frame or **all frames merged into one verdict**, and offers the video as a local download. Nothing is uploaded |
+| **On-device AI** | Gemini Nano reads the image/text and extracts every identifier plus 20 scam signals into a validated JSON schema (~13 s text, ~21 s screenshot on an RTX 4050 laptop) |
+| **Hybrid cloud** | Consented "Read with cloud" for Hindi/regional text, redacted "AI opinion" for unknown scam types, cloud weekly summary for analysts; live ON DEVICE / CLOUD / RULES ONLY badge |
+| **Verdict engine** | Deterministic rules (no AI): 9 scam packs + universal checks, each flag names the rule and its official source; prompt injection can't change a verdict |
+| **Official checks** | One tap copies the ID and opens I4C Suspect Registry, SEBI Check, RBI DLA/Sachet, eMigrate or Safe Browsing; cached RBI and eMigrate lists; ₹35,400 agent fee cap |
+| **Act** | Call 1930, report on cybercrime.gov.in, warn family on WhatsApp (no personal data), anonymous crowd report |
+| **16 languages** | English, हिन्दी, বাংলা, తెలుగు, मराठी, தமிழ், اردو (right-to-left), ગુજરાતી, ಕನ್ನಡ, മലയാളം, ଓଡ଼ିଆ, ਪੰਜਾਬੀ, অসমীয়া, नेपाली, कोंकणी, मैथिली: UI, rule messages, buttons and FAQ; auto-detects the browser language; AI opinions answer in the chosen language |
+| **Privacy & security** | Sextortion is never sent to the cloud, identifiers redacted before any cloud call, EXIF stripped, App Check on every request, strict CSP, HMAC-only crowd reports, default-deny Firestore rules |
+| **Offline & access** | PWA (works offline with cached rules and lists), large-text mode, screen-reader labels, keyboard navigation, dark mode |
+| **Analyst dashboard** | Police/NGO view of anonymous counts by scam type and week, most-reported HMACs, cloud-written weekly summary (`analyst` claim required) |
+| **Android** | Kotlin + Compose app with the same rule packs, regexes and backend; Play Integrity App Check |
+
 ---
+
+## How it works: flow diagrams
+
+### 1. The user's journey: from a suspicious message to action
+
+```mermaid
+flowchart LR
+    A(["📩 Suspicious message<br/>WhatsApp · SMS · call · job offer"]) --> B{"How do you<br/>share it?"}
+    B -->|Screenshot / QR| C["🖼️ Image"]
+    B -->|Screen recording| D["🎥 Distinct frames"]
+    B -->|Paste text or link| E["📝 Text"]
+    C --> F["🔒 Read on your device<br/>Gemini Nano"]
+    D --> F
+    E --> F
+    F --> G["🔎 Every ID extracted<br/>UPI · phone · account · link · app · licence"]
+    G --> H["⚖️ Official rules<br/>SEBI · RBI · eMigrate · I4C · MHA"]
+    H --> I{"Verdict"}
+    I -->|"🔴 Danger"| J["Don't pay"]
+    I -->|"🟠 Check more"| K["Verify first"]
+    I -->|"🟢 No red flags"| L["Stay alert"]
+    J --> M["📞 Call 1930 · 🏛️ cybercrime.gov.in<br/>🔗 One-tap official check · 💬 Warn family"]
+    K --> M
+```
+
+### 2. Hybrid AI routing: where each task runs, and why
+
+```mermaid
+flowchart TD
+    S(["New check"]) --> X{"Sextortion?<br/>keyword pre-screen +<br/>on-device classification"}
+    X -->|Yes| DEV1["🔒 ONLY_ON_DEVICE<br/>never uploaded, cloud never offered"]
+    X -->|No| N{"Gemini Nano<br/>ready on this device?"}
+    N -->|Yes| DEV2["🔒 ONLY_ON_DEVICE<br/>read screenshot / text"]
+    N -->|No| R["⚖️ Rules-only check<br/>deterministic extractor"]
+    DEV2 --> Q{"Hindi / regional text<br/>or nothing found?"}
+    R --> Q
+    Q -->|"Yes, and the user taps<br/>'Read with cloud'"| CLOUD1["☁️ ONLY_IN_CLOUD<br/>Gemini via Firebase AI Logic"]
+    Q -->|No| V["⚖️ Verdict: rules engine<br/>(no AI, exact and explainable)"]
+    CLOUD1 --> V
+    DEV1 --> V
+    V --> E1["💬 Explain in simple words<br/>PREFER_ON_DEVICE · rule text only"]
+    V --> U{"No rule pack<br/>matched?"}
+    U -->|Yes| CLOUD2["☁️ PREFER_IN_CLOUD<br/>'AI opinion' on REDACTED text"]
+
+    classDef device fill:#e3f6ec,stroke:#067647,color:#0b2a5b
+    classDef cloud fill:#ede9fe,stroke:#6d28d9,color:#0b2a5b
+    classDef rules fill:#dbe7fd,stroke:#1d4ed8,color:#0b2a5b
+    class DEV1,DEV2,E1 device
+    class CLOUD1,CLOUD2 cloud
+    class R,V rules
+```
+
+### 3. One check, step by step: what stays on the device
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant App as CheckFirst (browser / phone)
+    participant Nano as Gemini Nano (on device)
+    participant Rules as Rules engine (no AI)
+    participant Fn as Cloud Function (App Check)
+    participant FS as Firestore
+    U->>App: Share screenshot or recording
+    App->>App: Resize ≤1024 px, strip EXIF, decode QR
+    App->>Nano: Image + prompt (ONLY_ON_DEVICE)
+    Nano-->>App: JSON: scam type, IDs, 20 signals
+    App->>App: Validate schema · merge with regex extractor
+    App->>Rules: Extraction + cached RBI / eMigrate lists
+    Rules-->>App: Flags with official sources
+    opt Crowd check (never for sextortion)
+        App->>Fn: Normalised IDs only
+        Fn-->>App: HMAC-SHA256 (key in Secret Manager)
+        App->>FS: get reports/{hmac}
+        FS-->>App: count (flag only if ≥ 3 reporters)
+    end
+    App-->>U: Verdict + reasons + one-tap official checks
+    Note over U,Nano: The screenshot and the chat text never leave the device
+```
+
+### 4. Screen recording
+
+```mermaid
+flowchart LR
+    A["🎥 Record screen<br/>(browser asks what to share)"] --> B["Scroll through the chat"]
+    B --> C["Grab a frame every 1.2 s"]
+    C --> D{"Different from<br/>the last frame?"}
+    D -->|"No (still scrolling<br/>the same view)"| C
+    D -->|Yes| E["Keep frame<br/>(max 12)"]
+    E --> C
+    B --> F["⏹ Stop"]
+    F --> G["Frame strip<br/>tap one to check it"]
+    F --> H["Check all frames<br/>merged into one verdict"]
+    F --> I["💾 Save recording<br/>local download only"]
+```
+
+### 5. Crowd reports without storing anyone's data
+
+```mermaid
+flowchart LR
+    U["User taps<br/>'Report these IDs'"] --> Q["Offline-safe queue<br/>(sent when online)"]
+    Q --> F["submitReport<br/>App Check token consumed"]
+    F --> N["Re-normalise ID<br/>on the server"]
+    N --> H["HMAC-SHA256<br/>secret key"]
+    H --> D{"Already reported<br/>by this user?"}
+    D -->|Yes| X["Ignored"]
+    D -->|No| C["reports/{hmac}<br/>count + 1"]
+    C --> W["weeklyStats<br/>anonymous counts"]
+    W --> A["Analyst dashboard<br/>+ cloud weekly summary"]
+    F -. "rate limits: 20/user/day,<br/>100/IP/day" .-> F
+```
+
+### 6. Shipping a new scam type without an app update
+
+```mermaid
+flowchart LR
+    P["✍️ Add rulepacks/new_scam.json"] --> T["npm test<br/>(pack validation)"]
+    T --> RC["npm run rulepacks<br/>→ Remote Config template"]
+    RC --> DEP["firebase deploy --only remoteconfig"]
+    DEP --> APP["Web + Android fetch rulePacks"]
+    APP --> VAL{"Valid pack?<br/>allow-listed ops · safe regex ·<br/>https sources"}
+    VAL -->|Yes| USE["Used immediately"]
+    VAL -->|No| FALL["Ignored: bundled pack used"]
+```
 
 ## Scams covered
 
@@ -69,7 +209,7 @@ flowchart LR
   subgraph Firebase
     AC{{App Check<br/>reCAPTCHA Enterprise · Play Integrity}}
     RC[(Remote Config<br/>rulePacks · feeCapInr · hubCities ...)]
-    HMACF[[hmacIdentifier fn]] --> FS[(Firestore reports/{hmac}<br/>count only)]
+    HMACF[[hmacIdentifier fn]] --> FS[("Firestore reports/{hmac}<br/>count only")]
     SUB[[submitReport fn<br/>consumes App Check token]] --> FS
     SEC[(Secret Manager<br/>CROWD_HMAC_KEY)] --- HMACF & SUB
     WK[[weeklySummary · scheduled]] --> WS[(weeklyStats)]
@@ -163,6 +303,14 @@ Open `android/` in Android Studio (Ladybug+), add `google-services.json`, run on
 
 ## Crowd reports (privacy design)
 Phone numbers and UPI IDs are low-entropy, so a plain SHA-256 could be brute-forced. The device normalises the ID and calls an **App Check-protected callable function**, which returns **HMAC-SHA256** with a key held in Secret Manager. Firestore stores only `reports/{hmac} = { type, count, firstSeen, lastSeen, scamType }`: no raw IDs, screenshots or user IDs. A flag shows only at **count ≥ 3 distinct reporters** (Remote Config `minReportsToFlag`); reporter de-duplication uses `HMAC(uid|hmac)`, which can't be linked to the user. Limits: 20 reports per user per day plus a per-IP cap, enforced server-side; lookups are rate-limited too, so the HMAC function can't be used as an enumeration oracle. Details in [SECURITY.md](SECURITY.md).
+
+## Languages and translations
+English lives in [web/src/i18n.ts](web/src/i18n.ts); each other language is one JSON file in [web/src/locales](web/src/locales) (UI, rule messages, scam-type titles, action labels), loaded on demand. The 15 non-English files were drafted with Gemini through Firebase AI Logic and checked automatically: every `{placeholder}`, number, ₹ amount and URL must survive, and a test fails if any key is missing. They should still be reviewed by native speakers before a public launch. To regenerate only missing or invalid keys (hand-fixed translations are kept):
+```bash
+npm run dev    # plus a Chrome on http://localhost:5173 started with --remote-debugging-port=9333
+node scripts/translate-locales.ts            # or: node scripts/translate-locales.ts ta ur
+```
+Rule packs added later through Remote Config fall back to English until translated.
 
 ## Remote Config keys
 `rulePacks` (JSON, validated on device before use), `feeCapInr`, `hubCities`, `cloudFallbackEnabled`, `minReportsToFlag`, plus `marketplaces`, `remoteAccessApps`, `cloudModel`. New scam types ship by adding a JSON file to `rulepacks/` and running `npm run deploy`: no app update.

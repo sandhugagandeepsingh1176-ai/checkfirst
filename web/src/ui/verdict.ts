@@ -1,6 +1,6 @@
 // Verdict + Act screens.
 import { h, extLink, copy, toast, badge } from './dom';
-import { t, getLang } from '../i18n';
+import { t, tRule, tAction } from '../i18n';
 import { redact } from '../redact';
 import type { ExtractResult } from '../extract';
 import type { Verdict, PackAction } from '../rules';
@@ -52,7 +52,6 @@ function idRow(kind: string, value: string, buttons: HTMLElement[], hits?: numbe
 
 export function renderVerdict(p: Props): HTMLElement {
   const { res, verdict: v, ids } = p;
-  const hi = getLang() === 'hi';
   const wrap = h('div', { class: 'stack' });
 
   // ----- verdict card -----
@@ -75,7 +74,7 @@ export function renderVerdict(p: Props): HTMLElement {
       h('h3', { id: 'flags-title' }, t('flagsTitle')),
       h('ul', { class: 'flags' }, ...v.flags.map((f) => h('li', { class: `flag flag-${f.severity}` },
         h('span', { class: 'flag-sev' }, f.severity === 'danger' ? t('sevDanger') : t('sevCheck')),
-        h('p', {}, hi && f.messageHi ? f.messageHi : f.message),
+        h('p', {}, tRule(f)),
         h('p', { class: 'flag-src' }, `${t('source')}: `, extLink(f.sourceUrl, f.source))))),
     ));
   }
@@ -128,7 +127,7 @@ export function renderVerdict(p: Props): HTMLElement {
 
   // ----- act -----
   const packActions = dedupe(v.actions).filter((a) => a.type !== 'call').map((a) => {
-    const label = hi && a.labelHi ? a.labelHi : a.label;
+    const label = tAction(a);
     if (a.type === 'copyAndOpen') {
       const val = firstValue(res, a.copyField);
       return val ? copyOpen(val, a.url!, label) : null;

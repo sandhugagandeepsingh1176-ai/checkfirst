@@ -1,12 +1,19 @@
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { resolve } from 'node:path';
+import { LANGS } from './src/langs';
+
+// One URL per language (?lang=xx) so search engines can index and link every translation.
+const langUrl = (site: string, code: string) => (code === 'en' ? `${site}/` : `${site}/?lang=${code}`);
+const alternates = (site: string, tag: (lang: string, href: string) => string) =>
+  [...LANGS.map((l) => tag(l.bcp47, langUrl(site, l.code))), tag('x-default', `${site}/`)];
 
 // Writes robots.txt + sitemap.xml with the real site URL at build time.
 function seoFiles(site: string, originTrial: string): Plugin {
   return {
     name: 'checkfirst-seo',
     transformIndexHtml: (html) => html
+      .replace('<!--HREFLANG-->', alternates(site, (l, href) => `<link rel="alternate" hreflang="${l}" href="${href}" />`).join('\n  '))
       .replaceAll('__SITE__', site)
       // Optional Chrome Prompt API origin-trial token (needed on a public origin while the API is in trial).
       .replace('<meta charset="utf-8" />', `<meta charset="utf-8" />${/^[A-Za-z0-9+/=]{40,4000}$/.test(originTrial) ? `\n  <meta http-equiv="origin-trial" content="${originTrial}" />` : ''}`),
@@ -16,8 +23,8 @@ function seoFiles(site: string, originTrial: string): Plugin {
       this.emitFile({
         type: 'asset', fileName: 'sitemap.xml',
         source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
-          ['', '?lang=hi'].map((q) => `  <url><loc>${site}/${q}</loc><lastmod>${today}</lastmod>` +
-            `<xhtml:link rel="alternate" hreflang="en-IN" href="${site}/"/><xhtml:link rel="alternate" hreflang="hi-IN" href="${site}/?lang=hi"/></url>`).join('\n') +
+          LANGS.map((l) => `  <url><loc>${langUrl(site, l.code)}</loc><lastmod>${today}</lastmod>` +
+            alternates(site, (lang, href) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`).join('') + '</url>').join('\n') +
           `\n</urlset>\n`,
       });
     },

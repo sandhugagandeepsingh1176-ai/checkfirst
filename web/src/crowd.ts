@@ -6,6 +6,7 @@ import { initFirebase } from './firebase';
 import { normalizeIdentifier, type IdentifierType } from '../../functions/src/normalize';
 import type { Extraction } from './schema';
 import type { Flag } from './rules';
+import { t } from './i18n';
 
 export interface Ident { type: IdentifierType; value: string; display: string }
 
@@ -44,8 +45,7 @@ export async function crowdFlags(ids: Ident[], minReports: number): Promise<{ fl
   } catch { /* crowd check is best-effort */ }
   const flags: Flag[] = [...hits].map(([display, count]) => ({
     packId: 'universal', ruleId: 'crowd-reported', severity: 'danger',
-    message: `${display} has been reported as a scam by ${count} CheckFirst users.`,
-    messageHi: `${display} की शिकायत ${count} CheckFirst उपयोगकर्ता धोखाधड़ी के रूप में कर चुके हैं।`,
+    message: t('crowdReported', { id: display, n: count }),
     source: 'CheckFirst crowd reports (anonymous, HMAC-protected)', sourceUrl: 'https://cybercrime.gov.in/',
   }));
   return { flags, hits };
